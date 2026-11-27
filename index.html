@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Tarjeta de Navidad - Compañero</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1f3d 0%, #1a3a5c 40%, #0d2b4a 100%);
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    position: relative;
+  }
+
+  /* Nieve cayendo */
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    font-size: 1em;
+    font-family: Arial;
+    text-shadow: 0 0 5px #fff;
+    animation: fall linear infinite;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+    }
+  }
+
+  /* Contenedor principal */
+  .card-container {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Árbol animado */
+  .tree-section {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+  }
+
+  .tree {
+    font-size: 90px;
+    display: inline-block;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #2ecc71) drop-shadow(0 0 30px #27ae60);
+    position: relative;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .tree::before {
+    content: '✨';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(0.8); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.2); }
+  }
+
+  /* Título */
+  .title {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2.8rem;
+    text-align: center;
+    background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientMove 4s linear infinite;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #ffd93d;
+    margin-bottom: 25px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Tarjeta principal */
+  .card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 30px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+      0 25px 50px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 60%);
+    animation: rotateGlow 12s linear infinite;
+  }
+
+  @keyframes rotateGlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Espacio para foto */
+  .photo-frame {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    border: 5px solid #ffd93d;
+    box-shadow: 
+      0 0 0 6px rgba(255, 217, 61, 0.3),
+      0 0 30px rgba(255, 217, 61, 0.5),
+      inset 0 0 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #1a3a5c, #0a1f3d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulseBorder 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulseBorder {
+    0%, 100% { 
+      box-shadow: 0 0 0 6px rgba(255, 217, 61, 0.3), 0 0 30px rgba(255, 217, 61, 0.5); 
+    }
+    50% { 
+      box-shadow: 0 0 0 10px rgba(255, 217, 61, 0.15), 0 0 45px rgba(255, 217, 61, 0.7); 
+    }
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Mensaje */
+  .message {
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #e8f0ff;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .message strong {
+    color: #ffd93d;
+    font-weight: 600;
+  }
+
+  .wish {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.6rem;
+    text-align: center;
+    color: #ff6b6b;
+    margin-top: 15px;
+    text-shadow: 0 0 15px rgba(255, 107, 107, 0.6);
+  }
+
+  /* Decoraciones */
+  .decor {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 20px;
+    font-size: 1.8rem;
+  }
+
+  .decor span {
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .decor span:nth-child(2) { animation-delay: 0.3s; }
+  .decor span:nth-child(3) { animation-delay: 0.6s; }
+  .decor span:nth-child(4) { animation-delay: 0.9s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* Efecto de brillo */
+  .shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shineMove 5s infinite;
+  }
+
+  @keyframes shineMove {
+    0% { left: -100%; }
+    20% { left: 150%; }
+    100% { left: 150%; }
+  }
+
+  @media (max-width: 500px) {
+    .title { font-size: 2.1rem; }
+    .tree { font-size: 70px; }
+    .photo-frame { width: 150px; height: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nieve -->
+<script>
+  function createSnowflakes() {
+    const snowflakes = ['❄', '❅', '❆', '✧', '✦'];
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      flake.style.opacity = Math.random() * 0.6 + 0.4;
+      document.body.appendChild(flake);
+    }
+  }
+  createSnowflakes();
+</script>
+
+<div class="card-container">
+
+  <!-- Árbol animado -->
+  <div class="tree-section">
+    <div class="tree">🎄</div>
+  </div>
+
+  <!-- Título -->
+  <h1 class="title">¡Feliz Navidad!</h1>
+  <p class="subtitle">Para un gran compañero</p>
+
+  <!-- Tarjeta -->
+  <div class="card">
+    <div class="shine"></div>
+
+    <!-- FOTO: Coloca aquí tu archivo foto.jpg -->
+    <div class="photo-frame">
+      <img src="e.jpg" alt="Foto de mi compañero">
+    </div>
+
+    <div class="message">
+      compañero <strong>ESTIF</strong>,<br><br>
+      En esta época mágica quiero agradecerte por todos los momentos compartidos, 
+      las risas, el apoyo y el gran equipo que formamos.<br><br>
+      Que esta Navidad te llene de paz, alegría y muchas bendiciones.
+    </div>
+
+    <div class="wish">¡Que tengas una Navidad inolvidable!</div>
+
+    <div class="decor">
+      <span>🎁</span>
+      <span>⭐</span>
+      <span>🔔</span>
+      <span>🎅</span>
+    </div>
+  </div>
+
+  <div class="footer">
+  </div>
+</div>
+
+</body>
+</html>
